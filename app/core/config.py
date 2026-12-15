@@ -13,7 +13,7 @@ APP_PORT = int(os.getenv("APP_PORT", "9000"))
 
 FRONTEND_URL = os.getenv(
     "FRONTEND_URL",
-    "http://localhost:9001"
+    "http://localhost:9002"
 )
 
 DATABASE_URL = URL.create(
