@@ -10,7 +10,7 @@ from app.api.v1.router import api_router
 app = FastAPI(
     title=APP_NAME,
     version="0.1.0",
-    description="spDashboard Backend API"
+    description="Solynk Backend API"
 )
 
 app.add_middleware(
@@ -30,7 +30,7 @@ app.include_router(
 @app.get("/")
 def root():
     return {
-        "message": "Welcome to spDashboard API"
+        "message": "Welcome to Solynk API"
     }
 
 

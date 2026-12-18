@@ -39,7 +39,7 @@ class Accounts(unittest.TestCase):
 
     def client(self):
         client = TestClient(app, base_url="https://testserver/api/v1/",
-                            headers={"Origin": FRONTEND_URL, "X-SolarGuard": "1"})
+                            headers={"Origin": FRONTEND_URL, "X-Solynk": "1"})
         self.addCleanup(client.close)
         return client
 
@@ -61,7 +61,7 @@ class Accounts(unittest.TestCase):
         system = SolarSystem(owner_id=uid, name="Roof")
         self.db.add(system)
         self.db.flush()
-        device = Device(system_id=system.id, serial="SG-test")
+        device = Device(system_id=system.id, serial="SL-test")
         self.db.add(device)
         self.db.flush()
         reading = Measurement(device_id=device.id, sampled_at=now(), power_w=12)

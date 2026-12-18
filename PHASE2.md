@@ -1,4 +1,4 @@
-# SolarGuard accounts
+# Solynk accounts
 
 Use the project's Python virtual environment and existing PostgreSQL settings in .env.
 For a new checkout copy .env.example to .env and set the database credentials.
@@ -22,7 +22,7 @@ Use HTTPS with a same-site frontend and API and set FRONTEND_URL to the exact br
 Under /api/v1/auth, POST register with email, then POST verify with email, code
 and password (15 characters minimum). The newest six-digit code expires in ten minutes.
 POST login with email and password. GET me restores the current session.
-POST logout revokes it. Send credentials and include X-SolarGuard with value 1
+POST logout revokes it. Send credentials and include X-Solynk with value 1
 on writes from the configured origin. Sessions last 12 hours.
 New accounts start without devices. Demo data remains separate.
 

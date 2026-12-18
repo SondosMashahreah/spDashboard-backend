@@ -10,7 +10,7 @@ router = APIRouter(tags=["Health"])
 def health_check():
     return {
         "status": "ok",
-        "service": "spDashboard Backend"
+        "service": "Solynk Backend"
     }
 
 

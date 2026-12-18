@@ -1,6 +1,6 @@
-# spDashboard Backend
+# Solynk Backend
 
-Backend service for the spDashboard project.
+Backend service for the Solynk project.
 
 ## Technology Stack
 

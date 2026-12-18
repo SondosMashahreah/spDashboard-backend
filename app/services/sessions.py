@@ -15,7 +15,7 @@ from app.models.accounts import Attempt, LoginSession, User
 
 HASHER = PasswordHasher(time_cost=3, memory_cost=32768, parallelism=1)
 DUMMY = HASHER.hash(secrets.token_hex(24))
-COOKIE = "sg_session"
+COOKIE = "solynk_session"
 PATH = "/api/v1"
 LIFETIME = 12 * 3600
 
@@ -38,7 +38,7 @@ def matches(stored, text):
 def check_write(request: Request):
     if request.method != "GET" and (
         request.headers.get("origin") != FRONTEND_URL or
-        request.headers.get("x-solarguard") != "1"
+        request.headers.get("x-solynk") != "1"
     ):
         raise HTTPException(403, "invalid_origin")
 

@@ -8,7 +8,7 @@ BASE_DIR = Path(__file__).resolve().parents[2]
 
 load_dotenv(BASE_DIR / ".env")
 
-APP_NAME = os.getenv("APP_NAME", "spDashboard")
+APP_NAME = os.getenv("SOLYNK_APP_NAME", "Solynk")
 APP_PORT = int(os.getenv("APP_PORT", "9000"))
 
 FRONTEND_URL = os.getenv(
