@@ -1,4 +1,7 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.core.config import APP_NAME, FRONTEND_URL
@@ -29,3 +32,19 @@ def root():
     return {
         "message": "Welcome to spDashboard API"
     }
+
+
+@app.exception_handler(RequestValidationError)
+async def validation_errors(request: Request, exc: RequestValidationError):
+    if not request.url.path.startswith("/api/v1/auth/"):
+        return await request_validation_exception_handler(request, exc)
+    # Never reflect password or verification inputs in validation responses.
+    return JSONResponse(status_code=422, content={"detail": "invalid_input"})
+
+
+@app.middleware("http")
+async def private_responses(request: Request, call_next):
+    response = await call_next(request)
+    if request.url.path.startswith("/api/v1/"):
+        response.headers["Cache-Control"] = "no-store"
+    return response

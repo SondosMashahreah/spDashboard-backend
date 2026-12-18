@@ -1,6 +1,12 @@
 name: spdashboard
 
 services:
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:11025:1025"
+      - "127.0.0.1:11026:8025"
+
   postgres:
     image: postgres:17
     container_name: spdashboard_postgres
